@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  componentesonline:
+    image: ghcr.io/luis-acosta/componentesonline:latest
+    networks:
+      - pdinet
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.componentesonline.rule=Host(`lab.componentesonline.com`)"
+        - "traefik.http.routers.componentesonline.entrypoints=websecure"
+        - "traefik.http.routers.componentesonline.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.componentesonline.loadbalancer.server.port=3000"
+
+networks:
+  pdinet:
+    external: true

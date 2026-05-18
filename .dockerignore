@@ -1,0 +1,11 @@
+Dockerfile
+.dockerignore
+node_modules
+npm-debug.log
+README.md
+.next
+.git
+.github
+Documento de diseño v1.md
+MANUAL DE MARCA componentes.pdf
+Guia_de_Despliegue_Portainer.md
