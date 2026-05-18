@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { 
   Phone, 
@@ -11,6 +11,39 @@ import {
 } from "lucide-react";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+    message: ""
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.name || !formData.message) {
+       alert("Por favor, ingresa al menos tu nombre y el mensaje.");
+       return;
+    }
+
+    const text = `Hola Componentes Online, me gustaría solicitar información/cotización:
+
+*Nombre:* ${formData.name}
+*Empresa/Universidad:* ${formData.company || "No especificado"}
+*Correo:* ${formData.email || "No especificado"}
+*Teléfono:* ${formData.phone || "No especificado"}
+
+*Requerimiento:*
+${formData.message}`;
+
+    window.open(`https://wa.me/573043235036?text=${encodeURIComponent(text)}`, "_blank");
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
   return (
     <section id="contacto" className="py-24 relative overflow-hidden">
       {/* Background with specified gradient: #041B4A → #2F80FF */}
@@ -88,32 +121,32 @@ const Contact = () => {
               transition={{ duration: 0.8 }}
               className="bg-white p-8 md:p-12 rounded-3xl shadow-2xl"
             >
-              <form className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-bold text-corporate mb-2 uppercase tracking-wider">Nombre Completo</label>
-                    <input type="text" className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Juan Pérez" />
+                    <input type="text" name="name" value={formData.name} onChange={handleChange} required className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Juan Pérez" />
                   </div>
                   <div>
                     <label className="block text-sm font-bold text-corporate mb-2 uppercase tracking-wider">Empresa / Universidad</label>
-                    <input type="text" className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Empresa / Universidad" />
+                    <input type="text" name="company" value={formData.company} onChange={handleChange} className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Empresa / Universidad" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-bold text-corporate mb-2 uppercase tracking-wider">Correo Electrónico</label>
-                    <input type="email" className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="juan@ejemplo.com" />
+                    <input type="email" name="email" value={formData.email} onChange={handleChange} className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="juan@ejemplo.com" />
                   </div>
                   <div>
                     <label className="block text-sm font-bold text-corporate mb-2 uppercase tracking-wider">Teléfono</label>
-                    <input type="tel" className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="+57 300 000 0000" />
+                    <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="+57 300 000 0000" />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-sm font-bold text-corporate mb-2 uppercase tracking-wider">Mensaje / Requerimiento</label>
-                  <textarea rows={4} className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Describa los componentes o equipos que necesita..."></textarea>
+                  <textarea rows={4} name="message" value={formData.message} onChange={handleChange} required className="w-full px-5 py-4 bg-light-gray border-none rounded-xl text-corporate font-secondary focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Describa los componentes o equipos que necesita..."></textarea>
                 </div>
 
                 <button type="submit" className="w-full py-5 bg-primary hover:bg-corporate text-white font-extrabold rounded-2xl flex items-center justify-center gap-3 shadow-xl transition-all duration-300 group">
