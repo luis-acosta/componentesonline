@@ -52,7 +52,7 @@ const About = () => {
             <div className="p-8 bg-light-gray rounded-2xl border-l-4 border-primary">
               <h4 className="text-xl font-bold text-corporate mb-3">Nuestra Misión</h4>
               <p className="text-gray-700 italic font-secondary">
-                "Brindar soluciones confiables para laboratorios académicos e institucionales mediante el suministro de componentes, consumibles y equipos especializados, apoyando el desarrollo científico, tecnológico y educativo."
+                &quot;Brindar soluciones confiables para laboratorios académicos e institucionales mediante el suministro de componentes, consumibles y equipos especializados, apoyando el desarrollo científico, tecnológico y educativo.&quot;
               </p>
             </div>
           </motion.div>
